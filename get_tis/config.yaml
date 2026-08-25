@@ -5,7 +5,7 @@ slug: tis_get
 description: The easiest way to Setup TIS for Home Assistant
 startup: once
 boot: manual
-url: "https://github.com/BeeCozum/get-bee-tis/tree/main/get_tis"
+url: "https://github.com/Tis-Control-HA/get-tis/tree/main/get_tis"
 arch:
   - armhf
   - armv7

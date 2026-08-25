@@ -1,3 +1,3 @@
-name: Get-Bee-TIS Add-on Repository
-url: 'https://github.com/BeeCozum/get-bee-tis'
-maintainer: BeeCozum <bee@tishomeassistant.local>
+name: Get-TIS Add-on Repository
+url: 'https://github.com/Tis-Control-HA/get-tis'
+maintainer: TIS <tishomeassistant@gmail.com>
