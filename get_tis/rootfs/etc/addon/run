@@ -30,8 +30,12 @@ fi
 cd "$CUSTOM_COMPONENTS_DIR" || bashio::exit.nok "Could not navigate to custom_components directory"
 
 # Clone or update the integration repository
-if ! bashio::fs.directory_exists "$INTEGRATION_REPO_NAME"; then
+if [ ! -d "$INTEGRATION_REPO_NAME/.git" ]; then
     bashio::log.info "Cloning the integration repository..."
+    # Remove invalid directory if exists (without .git)
+    if [ -d "$INTEGRATION_REPO_NAME" ]; then
+        rm -rf "$INTEGRATION_REPO_NAME"
+    fi
     git clone --depth 1 "$INTEGRATION_REPO_URL"
     if [ $? -ne 0 ]; then
         bashio::exit.nok "Failed to clone the integration repository"
@@ -39,6 +43,8 @@ if ! bashio::fs.directory_exists "$INTEGRATION_REPO_NAME"; then
 else
     bashio::log.info "Integration repository already exists. Fetching latest changes..."
     cd "$INTEGRATION_REPO_NAME" || bashio::exit.nok "Could not navigate to integration repository"
+    # Update remote URL to ensure it matches current config
+    git remote set-url origin "$INTEGRATION_REPO_URL"
     git fetch --depth 1 origin main
     if [ $? -ne 0 ]; then
         bashio::exit.nok "Failed to fetch the integration repository"
@@ -66,8 +72,12 @@ fi
 cd "$ADDONS_DIR" || bashio::exit.nok "Could not navigate to addons directory"
 
 # Clone or update the addon repository
-if ! bashio::fs.directory_exists "$ADDON_REPO_NAME"; then
+if [ ! -d "$ADDON_REPO_NAME/.git" ]; then
     bashio::log.info "Cloning the addon repository..."
+    # Remove invalid directory if exists (without .git)
+    if [ -d "$ADDON_REPO_NAME" ]; then
+        rm -rf "$ADDON_REPO_NAME"
+    fi
     git clone --depth 1 "$ADDON_REPO_URL" "$ADDON_REPO_NAME"
     if [ $? -ne 0 ]; then
         bashio::exit.nok "Failed to clone the addon repository"
@@ -76,6 +86,8 @@ if ! bashio::fs.directory_exists "$ADDON_REPO_NAME"; then
 else
     bashio::log.info "Addon repository already exists. Fetching latest changes..."
     cd "$ADDON_REPO_NAME" || bashio::exit.nok "Could not navigate to addon repository"
+    # Update remote URL to ensure it matches current config
+    git remote set-url origin "$ADDON_REPO_URL"
     git fetch --depth 1 origin main
     if [ $? -ne 0 ]; then
         bashio::exit.nok "Failed to fetch the addon repository"
